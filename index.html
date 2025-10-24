@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/player.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>   
+  <section class="top">
+      <div><img src="https://placehold.co/400" alt="" srcset=""></div>
+      <div class="opening-text">
+          <h2 class="main_heading mb-10">NEW ALBUM RELEASE</h2>
+          <h3 class="bandname">{{ BAND NAME }}</h3>
+          <h3 class="bandname">{{ OTHER HEADING}}</h3>
+          <h2 class="album-name">{{ ALBUM NAME }}</h2>
+          <h3>{{ RELEASE DATE }}</h3>
+          <div class="press-btn">
+            <a href="files/" target="_blank">Press Release</a>
+            <a href="files/" target="_blank">BIOG</a>
+          </div> 
+      </div>
+      <div><img src="https://placehold.co/400" alt="" srcset=""></div>
+  </section>
+  <section class="tab-opening-text">
+    <div class="opening-text">
+          <h2 class="main_heading mb-10">NEW ALBUM RELEASE</h2>
+          <h3 class="bandname">{{ BAND NAME }}</h3>
+          <h3 class="bandname">{{ OTHER HEADING}}</h3>
+          <h2 class="album-name">{{ ALBUM NAME }}</h2>
+          <h3>{{ RELEASE DATE }}</h3>
+          <div class="press-btn">
+            <a href="files/" target="_blank">Press Release</a>
+            <a href="files/" target="_blank">BIOG</a>
+          </div> 
+      </div>
+  </section>
+  <hr>
+    <div class="player" aria-label="Music Player">
+    <section>
+      <h3 class="mb-10">Play and Download {{ album }}</h3>
+      <div class="artwrap" aria-hidden="true">
+        <div id="art" class="art" role="img" aria-label="Album art"></div>
+        <div class="overlay">
+          <div class="bigbtns">
+            <button class="btn" id="prevBtn" aria-label="Previous track" title="Previous (J)">⏮</button>
+            <button class="btn btn--primary" id="playPause" aria-label="Play/Pause (Space)">▶</button>
+            <button class="btn" id="nextBtn" aria-label="Next track" title="Next (K)">⏭</button>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px">
+        <h2 id="trackTitle" class="title">—</h2>
+        <p id="trackArtist" class="artist">—</p>
+
+        <div id="timeline" class="timeline" aria-label="Seek">
+          <div id="bar" class="bar"></div>
+        </div>
+        <div class="timepair"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+
+        <div class="controls">
+          <button class="iconbtn" id="muteBtn" aria-label="Mute/Unmute">🔊</button>
+          <div class="vol">
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="1" aria-label="Volume" />
+          </div>
+          <span class="hint" id="statusHint" aria-live="polite"></span>
+        </div>
+      </div>
+      </div>
+
+      
+    </section>
+
+    <!-- RIGHT: Tracklist + downloads -->
+    <aside class="tracklist" aria-label="Tracklist">
+      <div class="albumhead">
+        <div>
+          <div class="title" style="margin:0">{{ album }}</div>
+          <div class="artist" id="albumYear">2025 • 12 tracks</div>
+        </div>
+        <!-- Full album download: prefer a ready-made ZIP via ALBUM_ZIP_URL. If omitted, we will zip on-the-fly. -->
+        <button id="albumZipBtn" class="albumbtn">Download Album (.zip)</button>
+      </div>
+      <div id="tracks"></div>
+      <p class="hint">Tip: Space = Play/Pause • J = Prev • K = Next • ←/→ = Seek • ↑/↓ = Volume</p>
+    </aside>
+</div>
+
+
+  <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+  <hr>
+  <h2 class="mb-10 yellow">Dowload Promo Images</h2>
+   <section class="images ">
+            <div>
+                <img src="https://placehold.co/400" alt="">
+                <a href="https://placehold.co/400" download><i class="fa-solid fa-download"></i></a>
+            </div>
+           <div>
+                <img src="https://placehold.co/400" alt="">
+                <a href="https://placehold.co/400" download><i class="fa-solid fa-download"></i></a>
+            </div>
+            <div>
+                <img src="https://placehold.co/400" alt="">
+                <a href="https://placehold.co/400" download><i class="fa-solid fa-download"></i></a>
+            </div>
+            <div>
+                <img src="https://placehold.co/400" alt="">
+                <a href="https://placehold.co/400" download><i class="fa-solid fa-download"></i></a>
+            </div>
+                           
+        </section>
+        <hr>
+        <section class="gigs">
+          <h2 class="mb-10 yellow">Upcoming Gigs</h2>
+          <div>
+            <img src="https://placehold.co/400" alt="">
+          </div>
+          <div>
+            <img src="https://placehold.co/400" alt="">
+          </div>
+        </section>
+
+  <!-- JSZip + FileSaver for optional on-the-fly album ZIP (pure JS, no frameworks) -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+  <script src="js/player.js"></script>
+</body>
+</html>
